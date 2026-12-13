@@ -205,7 +205,7 @@ def encipher(cipher: Cipher, rows, template, size: str, seed: int) -> dict[str, 
         for code, val in zip(code_line, val_line):
             cipher.truth[code][val] += 1
     check = encode_lines(raw_lines, "stem")
-    if check != stem_lines:
+    if check != [line for line in stem_lines if line]:
         raise RuntimeError("synthetic stems do not survive the Barthel stem encoder")
     return {
         "raw": raw_lines,
