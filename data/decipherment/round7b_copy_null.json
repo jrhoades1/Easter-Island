@@ -434,5 +434,334 @@
    "n": 1000
   }
  ],
- "adopted_readings": []
+ "adopted_readings": [],
+ "posthoc": {
+  "label": "POST-HOC (Addendum A): written after the frozen run was read. Cannot change the frozen verdict.",
+  "heterogeneity": {
+   "rates": [
+    0.7863733488733489,
+    2.166044776119403,
+    1.9992121848739497,
+    2.5953757225433525,
+    1.1541313559322033,
+    1.3293539325842698,
+    0.9031488549618321,
+    1.4834821428571427,
+    1.0000000000000002,
+    1.0000000000000002
+   ],
+   "columns_by_hundred": {
+    "0": 1267,
+    "1": 47,
+    "2": 218,
+    "3": 153,
+    "4": 98,
+    "5": 69,
+    "6": 111,
+    "7": 120,
+    "8": 0,
+    "9": 0
+   },
+   "non46_mismatch_by_hundred": {
+    "0": 111,
+    "1": 14,
+    "2": 51,
+    "3": 48,
+    "4": 13,
+    "5": 11,
+    "6": 11,
+    "7": 21,
+    "8": 0,
+    "9": 0
+   },
+   "overall_rate": 0.11188811188811189
+  },
+  "models": {
+   "K1H": {
+    "parameters": {
+     "kind": "K1",
+     "tau": 0.03055111821086262,
+     "rho": 0.5,
+     "eps": 0.035937500000000004,
+     "q": 0.026953124999999998
+    },
+    "validation": {
+     "mean_non46_mismatch": 219.54,
+     "target_non46_mismatch": 224.0,
+     "mean_gap_columns": 125.5025,
+     "target_gap_columns": 123.0,
+     "mean_same_hundred_share": 0.34280768880386264,
+     "mean_match_columns": 1694.6225
+    },
+    "T": {
+     "observed": 18,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.17675,
+     "sim_max": 5,
+     "sim_distribution": {
+      "0": 3478,
+      "1": 361,
+      "2": 144,
+      "3": 11,
+      "4": 5,
+      "5": 1
+     }
+    },
+    "T_loci": {
+     "observed": 15,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.13975,
+     "sim_max": 3,
+     "sim_distribution": {
+      "0": 3478,
+      "1": 488,
+      "2": 31,
+      "3": 3
+     }
+    },
+    "T_400_600": {
+     "observed": 9,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.0445,
+     "sim_max": 4,
+     "sim_distribution": {
+      "0": 3866,
+      "1": 96,
+      "2": 33,
+      "3": 4,
+      "4": 1
+     }
+    }
+   },
+   "K2H": {
+    "parameters": {
+     "kind": "K2",
+     "pi": 0.6875,
+     "tau": 0.03055111821086262,
+     "rho": 0.5,
+     "eps": 0.034375,
+     "q": 0.026953124999999998
+    },
+    "validation": {
+     "mean_non46_mismatch": 216.5725,
+     "target_non46_mismatch": 224.0,
+     "mean_gap_columns": 124.6175,
+     "target_gap_columns": 123.0,
+     "mean_same_hundred_share": 0.7523577554860381,
+     "mean_match_columns": 1700.8275
+    },
+    "T": {
+     "observed": 18,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.06025,
+     "sim_max": 3,
+     "sim_distribution": {
+      "0": 3817,
+      "1": 129,
+      "2": 50,
+      "3": 4
+     }
+    },
+    "T_loci": {
+     "observed": 15,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.046,
+     "sim_max": 2,
+     "sim_distribution": {
+      "0": 3817,
+      "1": 182,
+      "2": 1
+     }
+    },
+    "T_400_600": {
+     "observed": 9,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.01525,
+     "sim_max": 3,
+     "sim_distribution": {
+      "0": 3956,
+      "1": 29,
+      "2": 13,
+      "3": 2
+     }
+    }
+   },
+   "K3H": {
+    "parameters": {
+     "kind": "K3",
+     "kappa": 16,
+     "lam": 0.25,
+     "tau": 0.03055111821086262,
+     "rho": 0.5,
+     "eps": 0.035937500000000004,
+     "q": 0.026953124999999998
+    },
+    "validation": {
+     "mean_non46_mismatch": 219.7225,
+     "target_non46_mismatch": 224.0,
+     "mean_gap_columns": 125.555,
+     "target_gap_columns": 123.0,
+     "mean_same_hundred_share": 0.7588890532376066,
+     "mean_match_columns": 1695.075
+    },
+    "T": {
+     "observed": 18,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.115,
+     "sim_max": 4,
+     "sim_distribution": {
+      "0": 3658,
+      "1": 240,
+      "2": 89,
+      "3": 10,
+      "4": 3
+     }
+    },
+    "T_loci": {
+     "observed": 15,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.089,
+     "sim_max": 2,
+     "sim_distribution": {
+      "0": 3658,
+      "1": 328,
+      "2": 14
+     }
+    },
+    "T_400_600": {
+     "observed": 9,
+     "n": 4000,
+     "ge": 0,
+     "p_add_one": 0.00024993751562109475,
+     "sim_mean": 0.03725,
+     "sim_max": 4,
+     "sim_distribution": {
+      "0": 3894,
+      "1": 71,
+      "2": 28,
+      "3": 6,
+      "4": 1
+     }
+    }
+   }
+  },
+  "verdict_rule_applied_to_H_models": {
+   "primary_T": "beyond copy noise",
+   "T_loci": "beyond copy noise"
+  },
+  "saturation": [
+   {
+    "variation": "uniform",
+    "b": 64,
+    "mean_T": 2.315,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 1.795,
+    "eps": 0.05
+   },
+   {
+    "variation": "uniform",
+    "b": 128,
+    "mean_T": 2.68,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 2.078333333333333,
+    "eps": 0.05
+   },
+   {
+    "variation": "uniform",
+    "b": 256,
+    "mean_T": 2.8716666666666666,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 2.235,
+    "eps": 0.05
+   },
+   {
+    "variation": "uniform",
+    "b": 512,
+    "mean_T": 3.005,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 2.335,
+    "eps": 0.05
+   },
+   {
+    "variation": "uniform",
+    "b": 10000,
+    "mean_T": 3.1466666666666665,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 2.4433333333333334,
+    "eps": 0.05
+   },
+   {
+    "variation": "heterogeneous",
+    "b": 64,
+    "mean_T": 2.2,
+    "max_T": 13,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 1.6816666666666666,
+    "eps": 0.04062500000000001
+   },
+   {
+    "variation": "heterogeneous",
+    "b": 128,
+    "mean_T": 2.5766666666666667,
+    "max_T": 13,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 1.945,
+    "eps": 0.04062500000000001
+   },
+   {
+    "variation": "heterogeneous",
+    "b": 256,
+    "mean_T": 2.7783333333333333,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 2.1033333333333335,
+    "eps": 0.04062500000000001
+   },
+   {
+    "variation": "heterogeneous",
+    "b": 512,
+    "mean_T": 2.888333333333333,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 2.19,
+    "eps": 0.04062500000000001
+   },
+   {
+    "variation": "heterogeneous",
+    "b": 10000,
+    "mean_T": 3.22,
+    "max_T": 11,
+    "p_T_ge_observed": 0.0,
+    "mean_T_loci": 2.408333333333333,
+    "eps": 0.043750000000000004
+   }
+  ],
+  "hot_spot_ceiling": {
+   "loci_total": 1208,
+   "loci_with_4xx_or_6xx_ancestor": 115,
+   "mean_members_in_those_loci": 2.391304347826087,
+   "member_tokens_in_those_loci": 275
+  }
+ }
 }

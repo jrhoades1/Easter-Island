@@ -296,11 +296,13 @@ class Kernel:
 
 def replicate(ctx: Context, kernel: Kernel, params: dict[str, float], rng: random.Random, watch=()) -> dict[str, Any]:
     eps, q, tau, rho = params["eps"], params["q"], params["tau"], params["rho"]
+    rates = params.get("rates")  # Addendum A: per-hundred variation multipliers
     tokens = {s: list(v) for s, v in ctx.tokens.items()}
     for members, tied in ctx.loci:
         ancestor = tied[0] if len(tied) == 1 else tied[rng.randrange(len(tied))]
+        e = eps * rates[hundred(ancestor)] if rates else eps
         for side, k in members:
-            tokens[side][k] = kernel.draw(ancestor, rng) if rng.random() < eps else ancestor
+            tokens[side][k] = kernel.draw(ancestor, rng) if rng.random() < e else ancestor
     if tau:
         for side, row in tokens.items():
             for k, sign in enumerate(row):
@@ -612,13 +614,286 @@ def run_round7b(*, quick: bool = False, processes: int | None = None) -> dict[st
     }
 
 
+SEED_POST = 7028
+SHRINK = 20
+B_SATURATION = (64, 128, 256, 512, 10000)
+
+
+def hundred_rates(ctx: Context) -> dict[str, Any]:
+    """Addendum A: per-hundred variation multipliers from the observed non-{4,6} mismatches."""
+    columns: Counter[int] = Counter()
+    mismatches: Counter[int] = Counter()
+    for ls, l0, l1, rs, r0, r1 in ctx.slices:
+        for a, b, _li, _ri in align_indices(ctx.sides[ls][l0:l1], ctx.sides[rs][r0:r1], ls, l0, rs, r0):
+            if a is None or b is None:
+                continue
+            for h in {hundred(a), hundred(b)}:
+                columns[h] += 1
+                if a != b and not is_46(a, b):
+                    mismatches[h] += 1
+    # Each column is counted once per hundred present, so the overall rate uses distinct columns.
+    total_columns = sum(
+        1 for ls, l0, l1, rs, r0, r1 in ctx.slices
+        for a, b, _li, _ri in align_indices(ctx.sides[ls][l0:l1], ctx.sides[rs][r0:r1], ls, l0, rs, r0)
+        if a is not None and b is not None
+    )
+    total_mismatch = sum(
+        1 for ls, l0, l1, rs, r0, r1 in ctx.slices
+        for a, b, _li, _ri in align_indices(ctx.sides[ls][l0:l1], ctx.sides[rs][r0:r1], ls, l0, rs, r0)
+        if a is not None and b is not None and a != b and not is_46(a, b)
+    )
+    mean = total_mismatch / total_columns
+    rates = [((mismatches[h] + SHRINK * mean) / (columns[h] + SHRINK)) / mean for h in range(10)]
+    return {
+        "rates": rates,
+        "columns_by_hundred": {str(h): columns[h] for h in range(10)},
+        "non46_mismatch_by_hundred": {str(h): mismatches[h] for h in range(10)},
+        "overall_rate": mean,
+    }
+
+
+def run_posthoc(processes: int | None = None) -> dict[str, Any]:
+    """Addendum A. Reads the frozen results, adds a clearly labelled post-hoc block."""
+    ctx = _ctx()
+    frozen = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    obs = frozen["observed"]
+    targets = frozen["targets"]
+    pairs = observed_mismatch_pairs(ctx)
+    k3 = frozen["k3_fit"]
+    het = hundred_rates(ctx)
+    rates = tuple(het["rates"])
+    common = {"tau": ctx.tau, "rho": RHO, "rates": rates}
+    runner = Runner(processes)
+    models: dict[str, Any] = {}
+    try:
+        bases = {
+            "K1H": {"kind": "K1", **common},
+            "K2H": {"kind": "K2", "pi": 0.5, **common},
+            "K3H": {"kind": "K3", "kappa": k3["kappa"], "lam": k3["lam"], **common},
+        }
+        for name, base in bases.items():
+            spec = calibrate(runner, base, targets, seed=SEED_CAL, n=N_CAL)
+            sims = runner.run(spec, SEED_POST, N_TEST)
+            valid = runner.run(spec, SEED_VALID, N_VALID)
+            models[name] = {
+                "parameters": {k: v for k, v in spec.items() if k not in ("calibration_passes", "rates")},
+                "validation": {
+                    "mean_non46_mismatch": _mean(valid, "Xn"), "target_non46_mismatch": targets["Xn"],
+                    "mean_gap_columns": _mean(valid, "G"), "target_gap_columns": targets["G"],
+                    "mean_same_hundred_share": sum(r["Hn"] for r in valid) / sum(r["Xn"] for r in valid),
+                    "mean_match_columns": _mean(valid, "M"),
+                },
+                "T": pvalue(sims, "T", obs["T"]),
+                "T_loci": pvalue(sims, "T_loci", obs["T_loci"]),
+                "T_400_600": pvalue(sims, "T400_600", obs["T400_600"]),
+            }
+        verdict_h = verdict(*(models[k]["T"]["p_add_one"] for k in ("K1H", "K2H", "K3H")))
+        verdict_h_loci = verdict(*(models[k]["T_loci"]["p_add_one"] for k in ("K1H", "K2H", "K3H")))
+        saturation = []
+        for label, extra in (("uniform", {}), ("heterogeneous", {"rates": rates})):
+            for b in B_SATURATION:
+                base = {"kind": "K4", "kappa": k3["kappa"], "lam": k3["lam"], "b": b, "tau": ctx.tau, "rho": RHO, **extra}
+                spec = calibrate(runner, base, targets, seed=SEED_CAL, n=N_CAL, passes=2)
+                sims = runner.run(spec, SEED_POST, N_REQUIRED)
+                ge = sum(1 for r in sims if r["T"] >= obs["T"])
+                saturation.append({
+                    "variation": label, "b": b, "mean_T": _mean(sims, "T"), "max_T": max(r["T"] for r in sims),
+                    "p_T_ge_observed": ge / len(sims), "mean_T_loci": _mean(sims, "T_loci"), "eps": spec["eps"],
+                })
+    finally:
+        runner.close()
+    bird_loci = [
+        (members, tied) for members, tied in ctx.loci
+        if any(hundred(t) in (4, 6) for t in tied)
+    ]
+    ceiling = {
+        "loci_total": ctx.n_loci,
+        "loci_with_4xx_or_6xx_ancestor": len(bird_loci),
+        "mean_members_in_those_loci": sum(len(m) for m, _ in bird_loci) / max(1, len(bird_loci)),
+        "member_tokens_in_those_loci": sum(len(m) for m, _ in bird_loci),
+    }
+    return {
+        "label": "POST-HOC (Addendum A): written after the frozen run was read. Cannot change the frozen verdict.",
+        "heterogeneity": het,
+        "models": models,
+        "verdict_rule_applied_to_H_models": {"primary_T": verdict_h, "T_loci": verdict_h_loci},
+        "saturation": saturation,
+        "hot_spot_ceiling": ceiling,
+    }
+
+
+def _p(x: float) -> str:
+    return f"{x:.5f}" if x < 0.001 else f"{x:.4f}" if x < 0.1 else f"{x:.3f}"
+
+
 def render(result: dict[str, Any]) -> str:
     m = result["models"]
-    obs = result["observed"]
+    o = result["observed"]
+    v = result["verdicts"]
+    ph = result.get("posthoc")
+    maxsim = max(m[k]["T"]["sim_max"] for k in ("K1", "K2", "K3"))
     lines = [
         "# Round 7B — a copy-process null for the bird-sign swaps",
         "",
-        f"**Verdict: {result['verdicts']['summary']}.**" if False else "",
+        f"**Verdict (protocol rule, frozen first): {v['summary']}.** The Round 4A count of {o['T']} bird swaps "
+        f"(a 400-series sign opposite a 600-series sign in the 99 parallel passages) was reached in "
+        f"{m['K1']['T']['ge']}, {m['K2']['T']['ge']} and {m['K3']['T']['ge']} of {m['K1']['T']['n']:,} simulated "
+        f"copy runs under the three nulls (add-one p {_p(m['K1']['T']['p_add_one'])} each, the floor for this many runs). "
+        f"The simulated runs average {m['K1']['T']['sim_mean']:.2f}, {m['K2']['T']['sim_mean']:.2f} and "
+        f"{m['K3']['T']['sim_mean']:.2f} such swaps and never exceed {maxsim}. "
+        "Copying with ordinary variation, no message and no bird preference does not produce this, "
+        "and neither does copying that prefers signs with nearby Barthel numbers.",
+        "",
+        "What the verdict does and does not say: it removes the weak spot in Round 4A (the old null only asked whether class labels are "
+        "random). It does not say the bird signs are one semantic class. The excess is a property of the **400↔600 pair**: those two "
+        "series are swapped far more often than any generic copy process predicts, which is what you would see if they are near-"
+        "allographs (a scribe or transcriber treating them as one sign), or a real class. This test cannot separate those two. "
+        "Nothing here is a reading. The earlier multiple-testing adjustment (Holm 0.7186 inside the Round 5 family) answers a different "
+        "question and is not replaced.",
+        "",
+        f"Protocol (frozen in a local commit before the run, `{(result['protocol_commit'] or '')[:12]}`): "
+        "[round7b_copy_null_protocol.md](round7b_copy_null_protocol.md). Code: `decipherment/round7b_copy_null.py`. "
+        "Numbers: `data/decipherment/round7b_copy_null.json`. Provider calls: 0.",
+        "",
+        "## What was observed (same count as Round 4A)",
+        "",
+        f"- Source: `{result['source']}`, {result['passages']} passages, realigned with the Round 4A scorer: "
+        f"{o['M']:,} match columns, {o['X']} mismatch columns, {o['G']} gap columns.",
+        f"- **T = {o['T']}** bird swaps (both signs bird, different hundreds; every one is 400–409 opposite 600–699). "
+        f"Exactly `400` opposite `600`: {o['T400_600']}. {o['cross_classified']} cross-hundred mismatch columns have a class on both sides, so {o['T']}/{o['cross_classified']} = {o['T']/o['cross_classified']:.3f}.",
+        f"- **T_loci = {o['T_loci']}**: the same swaps after merging columns that share a token. H, P and Q are copies of one another, so "
+        f"one real change is seen twice (H–P and H–Q). {o['T_loci']} is the independent count.",
+        f"- {result['loci']:,} loci (sets of tokens aligned together); {result['structural_gap_tokens']} tokens that are only ever in gap columns were dropped so the simulation makes its own insertions and deletions.",
+        "",
+        "## The copy process",
+        "",
+        "For each locus the ancestor is the commonest real sign. Every copy keeps it or, with probability ε, takes a different sign drawn from a "
+        "kernel. Each token also has a transcription error (probability τ = "
+        f"{result['tau']['value']:.4f}, the share of CSV rows marked `?`: {result['tau']['flagged_rows']} of {result['tau']['rows']:,}), and an insertion, deletion, "
+        "ligature-merge or ligature-split event (probability q). The simulated passages are realigned with the same scorer and counted by the same function as the real ones. "
+        "No kernel mentions a pictured class.",
+        "",
+        "| Null | Substitution draws | Fitted without the bird cell |",
+        "| --- | --- | --- |",
+        "| K1 | by corpus frequency only | none |",
+        f"| K2 | with probability π = {m['K2']['parameters']['pi']:.3f} from the same Barthel hundred, else by frequency | π matched to the share of same-hundred mismatches ({result['targets']['share']:.3f}) |",
+        f"| K3 | by frequency × a weight that falls with the distance between hundreds | κ = {result['k3_fit']['kappa']}, λ = {result['k3_fit']['lam']} by pseudo-likelihood on {result['k3_fit']['pairs_used']} non-{{4,6}} mismatch pairs |",
+        "",
+        "## Calibration and check",
+        "",
+        "ε and q were tuned so the simulated count of mismatch columns outside the 4↔6 cell and the count of gap columns match the observed ones. "
+        "The bird swaps themselves are never a target. Check on 400 fresh runs:",
+        "",
+        f"| Null | ε | q | non-{{4,6}} mismatches (target {result['targets']['Xn']:.0f}) | gap columns (target {result['targets']['G']:.0f}) | same-hundred share (target {result['targets']['share']:.2f}) | match columns (observed {o['M']:,}, not a target) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for k in ("K1", "K2", "K3"):
+        val = m[k]["validation"]
+        lines.append(
+            f"| {k} | {m[k]['parameters']['eps']:.4f} | {m[k]['parameters']['q']:.4f} | {val['mean_non46_mismatch']:.1f} | {val['mean_gap_columns']:.1f} | "
+            f"{val['mean_same_hundred_share']:.3f} | {val['mean_match_columns']:.0f} |"
+        )
+    lines += [
+        "",
+        "## Result",
+        "",
+        f"{m['K1']['T']['n']:,} simulated corpora per null. p = (runs at or above observed + 1) / (runs + 1).",
+        "",
+        "| Null | Statistic | Observed | Simulated mean | Simulated max | Runs ≥ observed | p |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for k in ("K1", "K2", "K3"):
+        for key, label in (("T", "T (bird swaps)"), ("T_loci", "T_loci (independent loci)"), ("T_400_600", "400 opposite 600")):
+            x = m[k][key]
+            lines.append(f"| {k} | {label} | {x['observed']} | {x['sim_mean']:.3f} | {x['sim_max']} | {x['ge']} | {_p(x['p_add_one'])} |")
+    lines += [
+        "",
+        "Verdict rule (frozen): copy noise if p(K1) > 0.05; else visual similarity if max(p(K2), p(K3)) > 0.05; else beyond copy noise. "
+        f"T: **{v['primary_T']}**. T_loci: **{v['T_loci']}**.",
+        "",
+        "Sensitivity of K3 (1,000 runs each, recalibrated except where marked): "
+        + "; ".join(f"{r['variant']} p {_p(r['p_add_one'])} (mean T {r['mean_T']:.2f})" for r in result["sensitivity_k3"]) + ".",
+        "",
+        "## How strongly would 400↔600 have to be preferred?",
+        "",
+        "K3 with the weight of every 4xx↔6xx swap multiplied by b (recalibrated each time; 600 runs):",
+        "",
+        "| b | mean T | share of runs with T ≥ 18 |",
+        "| ---: | ---: | ---: |",
+    ]
+    for r in result["required_bird_preference"]:
+        lines.append(f"| {r['b']} | {r['mean_T']:.2f} | {r['p_T_ge_observed']:.3f} |")
+    lines += [
+        "",
+        "Even at b = 32 the process averages under two swaps. The limit is not the kernel but the number of chances: "
+        "with a uniform copy-variation rate there are too few bird tokens varying at all.",
+        "",
+        "## Is the bird cell the only cross-hundred excess?",
+        "",
+        "Cells of Barthel hundreds with at least two observed mismatch columns, against the K3 runs. Several cells are looked at, so the p-values are descriptive.",
+        "",
+        "| Cell | Observed | K3 simulated mean | p |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for r in result["cell_scan"]:
+        lines.append(f"| {r['cell']} | {r['observed']} | {r['k3_sim_mean']:.2f} | {_p(r['p_add_one'])} |")
+    lines += [
+        "",
+        "The 4xx↔6xx cell has the largest excess (25 observed, including 7 columns with a non-bird 4xx sign; 0.76 expected). "
+        "The 2xx↔3xx cell (human heads with and without the gaping mouth) is also far above K3, and 0xx↔1xx is above it. "
+        "So signs that look alike swap across hundreds beyond what Barthel's numbering predicts, and that is the reading under which "
+        "the bird swaps are least surprising. The bird cell is just the largest of them.",
+    ]
+    if ph:
+        het = ph["heterogeneity"]
+        lines += [
+            "",
+            "## Post-hoc check (Addendum A, written after the run above was read)",
+            "",
+            "Labelled post-hoc. It cannot change the verdict. It asks whether the uniform copy-variation rate made the null too weak.",
+            "",
+            "Per-hundred variation multipliers from the observed non-{4,6} mismatches (hundred: multiplier): "
+            + ", ".join(f"{h}xx: {r:.2f}" for h, r in enumerate(het["rates"]) if het["columns_by_hundred"][str(h)] > 0) + ". "
+            "The 4xx and 6xx signs vary at an ordinary rate outside their own swaps.",
+            "",
+            "| Null with these rates | T mean | T max | p (T) | p (T_loci) |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+        for k, mm in ph["models"].items():
+            lines.append(f"| {k} | {mm['T']['sim_mean']:.3f} | {mm['T']['sim_max']} | {_p(mm['T']['p_add_one'])} | {_p(mm['T_loci']['p_add_one'])} |")
+        c = ph["hot_spot_ceiling"]
+        lines += [
+            "",
+            f"Frozen rule applied to these: T **{ph['verdict_rule_applied_to_H_models']['primary_T']}**, T_loci **{ph['verdict_rule_applied_to_H_models']['T_loci']}**.",
+            "",
+            "Saturation: K3 with the 4↔6 weight multiplied by b, up to 10,000 (every variation of a 4xx or 6xx sign becomes the other series). 600 runs each.",
+            "",
+            "| Variation | b | mean T | max T | share with T ≥ 18 |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+        for r in ph["saturation"]:
+            lines.append(f"| {r['variation']} | {r['b']} | {r['mean_T']:.2f} | {r['max_T']} | {r['p_T_ge_observed']:.3f} |")
+        lines += [
+            "",
+            f"Ceiling arithmetic: {c['loci_with_4xx_or_6xx_ancestor']} of {c['loci_total']:,} loci have a 4xx or 6xx ancestor "
+            f"({c['member_tokens_in_those_loci']} member tokens, {c['mean_members_in_those_loci']:.1f} per locus). At the generic variation rate "
+            "even a perfect 400↔600 preference averages about three swaps and never reached 18 in 600 runs. "
+            "The real data need the 400/600 loci to vary far more often than other loci **and** to land on the other series. "
+            "A near-allograph relation between 400 and 600 is exactly that, so it is the explanation this test leaves open.",
+        ]
+    lines += [
+        "",
+        "## Limits",
+        "",
+        "- Barthel's numbering is the only similarity information. There are no sign images in the pipeline, so a shape-specific similarity "
+        "between 400 and 600 cannot be tested here. The sizes above are what such a similarity would have to explain.",
+        "- The 99 passages were found with a weak null (within-side shuffle maximum 0), and 69 of them are H, P or Q against each other. "
+        f"The loci handling removes the double counting, but the number of independent events is small ({o['T_loci']}).",
+        "- The ancestor is a plurality vote, not a reconstructed stemma. The H–Q copy is the closest of the family; its swaps carry weight.",
+        "- Ligature merges and splits cannot be separated from ordinary indels in stem encoding; they were modelled as the two kinds of indel "
+        "with ρ = 0.5 and checked at ρ = 0 and 1.",
+        "- The findings of Rounds 2–5 are unchanged. This round does not re-open the sound-value failures.",
+        "",
     ]
     return "\n".join(lines)
 
@@ -626,8 +901,20 @@ def render(result: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true")
+    parser.add_argument("--posthoc", action="store_true", help="Addendum A; needs the frozen results JSON")
+    parser.add_argument("--render-only", action="store_true")
     parser.add_argument("--processes", type=int, default=None)
     args = parser.parse_args(argv)
+    if args.render_only:
+        OUT_MD.write_text(render(json.loads(OUT_JSON.read_text(encoding="utf-8"))), encoding="utf-8")
+        return 0
+    if args.posthoc:
+        frozen = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        frozen["posthoc"] = run_posthoc(args.processes)
+        OUT_JSON.write_text(json.dumps(frozen, indent=1) + "\n", encoding="utf-8")
+        OUT_MD.write_text(render(frozen), encoding="utf-8")
+        print(frozen["posthoc"]["verdict_rule_applied_to_H_models"])
+        return 0
     result = run_round7b(quick=args.quick, processes=args.processes)
     if args.quick:
         print(json.dumps({k: result[k] for k in ("observed", "targets", "k3_fit", "verdicts")}, indent=1)[:3000])
