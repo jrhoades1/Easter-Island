@@ -1,0 +1,378 @@
+{
+  "caveats": [
+    "n(old) = 1 (tablet D).",
+    "Old-wood caveat: every radiocarbon range is a terminus post quem for the wood, not a carving date; D is on non-native Podocarpus (driftwood or ship timber possible).",
+    "Tablets differ in content and genre as well as age, so a difference could be genre.",
+    "The dated-only permutation cannot go below p = 0.2.",
+    "Rarefied to 100 signs per tablet, so only large differences are visible."
+  ],
+  "citation": "Ferrara, Tassoni, Kromer, Wacker, Friedrich, Tonini, Lastilla, Ravanelli, and Talamo 2024, Scientific Reports 14:2794, doi:10.1038/s41598-024-53063-7",
+  "dated_only_rotation": {
+    "T_by_tablet": {
+      "A": 5.72056591460186,
+      "B": 5.94813483573175,
+      "D": 2.0779433898424307,
+      "O": 22.91002286477103,
+      "Q": 6.6120979672280855
+    },
+    "minimum_possible_p": 0.2,
+    "p_dated_only": 1.0,
+    "ranking": [
+      "O",
+      "Q",
+      "B",
+      "A",
+      "D"
+    ]
+  },
+  "dated_tablet_features": {
+    "A": {
+      "colon_join": 0.11658,
+      "final076": 0.00268,
+      "inv_rate": 0.01032,
+      "kept_range": "1862-1887 (Ferrara et al. 2024)",
+      "lig_rate": 0.2975,
+      "mean_group_len": 1.35488,
+      "r076": 0.00199,
+      "signs": 1832,
+      "ttr": 0.60383,
+      "unc_rate": 0.02957,
+      "variant_rate": 0.44151
+    },
+    "B": {
+      "colon_join": 0.07688,
+      "final076": 0.00629,
+      "inv_rate": 0.002,
+      "kept_range": "1832-1857 (Ferrara et al. 2024)",
+      "lig_rate": 0.30682,
+      "mean_group_len": 1.36173,
+      "r076": 0.00466,
+      "signs": 1298,
+      "ttr": 0.63012,
+      "unc_rate": 0.04191,
+      "variant_rate": 0.12767
+    },
+    "C": {
+      "colon_join": 0.03903,
+      "final076": 0.0,
+      "inv_rate": 0.01131,
+      "kept_range": "1694-1840, most probable slice 1694-1727 (Ferrara et al. 2024)",
+      "lig_rate": 0.25581,
+      "mean_group_len": 1.29408,
+      "r076": 0.0,
+      "signs": 1004,
+      "ttr": 0.55043,
+      "unc_rate": 0.07256,
+      "variant_rate": 0.10318
+    },
+    "D": {
+      "colon_join": 0.09233,
+      "final076": 0.0,
+      "inv_rate": 0.00698,
+      "kept_range": "1493-1509 (Ferrara et al. 2024)",
+      "lig_rate": 0.26163,
+      "mean_group_len": 1.32084,
+      "r076": 0.0,
+      "signs": 266,
+      "ttr": 0.51644,
+      "unc_rate": 0.20585,
+      "variant_rate": 0.11902
+    },
+    "O": {
+      "colon_join": 0.15685,
+      "final076": 0.0,
+      "inv_rate": 0.0,
+      "kept_range": "window 1706-1870, most likely 1830-1870 (Wieczorek et al. 2021, via round 4D catalog)",
+      "lig_rate": 0.14043,
+      "mean_group_len": 1.1508,
+      "r076": 0.0,
+      "signs": 117,
+      "ttr": 0.45069,
+      "unc_rate": 0.47769,
+      "variant_rate": 0.06729
+    },
+    "Q": {
+      "colon_join": 0.03799,
+      "final076": 0.00816,
+      "inv_rate": 0.00963,
+      "kept_range": "1812-1836 (Horley 2021 recalibration quoted by Ferrara et al. 2024)",
+      "lig_rate": 0.26942,
+      "mean_group_len": 1.30177,
+      "r076": 0.00698,
+      "signs": 926,
+      "ttr": 0.62861,
+      "unc_rate": 0.18371,
+      "variant_rate": 0.41178
+    }
+  },
+  "deviations_from_protocol": [],
+  "primary_D_vs_A_B_O_Q": {
+    "n_draws": 10000,
+    "null_T_95th": 30.540499386439002,
+    "null_T_mean": 10.527616119519964,
+    "null_sd": {
+      "colon_join": 0.042744218814988764,
+      "final076": 0.10288684583303609,
+      "inv_rate": 0.006814133842206258,
+      "jsd": 0.025249940310729073,
+      "lig_rate": 0.06235523923415942,
+      "mean_group_len": 0.087697167209699,
+      "novel": 0.048795258431160365,
+      "r076": 0.0781921075150456,
+      "ttr": 0.07499842793682501,
+      "unc_rate": 0.12416928278944026,
+      "variant_rate": 0.1740779738584252
+    },
+    "old": [
+      "D"
+    ],
+    "omnibus_T": 2.0779433898424307,
+    "omnibus_p": 0.9787021297870213,
+    "p_feature": {
+      "colon_join": 0.917008299170083,
+      "final076": 0.769023097690231,
+      "inv_rate": 0.8413158684131586,
+      "jsd": 0.944005599440056,
+      "lig_rate": 0.885011498850115,
+      "mean_group_len": 0.7198280171982802,
+      "novel": 0.5794420557944205,
+      "r076": 0.7761223877612239,
+      "ttr": 0.4914508549145086,
+      "unc_rate": 0.8341165883411659,
+      "variant_rate": 0.42945705429457054
+    },
+    "p_feature_holm": {
+      "colon_join": 1.0,
+      "final076": 1.0,
+      "inv_rate": 1.0,
+      "jsd": 1.0,
+      "lig_rate": 1.0,
+      "mean_group_len": 1.0,
+      "novel": 1.0,
+      "r076": 1.0,
+      "ttr": 1.0,
+      "variant_rate": 1.0
+    },
+    "raw_diff": {
+      "colon_join": -0.004745080041749353,
+      "final076": -0.004282617585146234,
+      "inv_rate": 0.0014902122565197684,
+      "jsd": 0.0011928710285965538,
+      "lig_rate": 0.008090064975630029,
+      "mean_group_len": 0.02854854220834402,
+      "novel": -0.03563474052606595,
+      "r076": -0.003406765676567657,
+      "ttr": -0.06186968549796157,
+      "unc_rate": 0.02263251472206043,
+      "variant_rate": -0.1430474179770919
+    },
+    "standardised": {
+      "colon_join": -0.11101103665708904,
+      "final076": -0.04162453956549538,
+      "inv_rate": 0.2186943037850974,
+      "jsd": 0.047242528652223593,
+      "lig_rate": 0.1297415433729606,
+      "mean_group_len": 0.32553551176949136,
+      "novel": -0.7302910502326557,
+      "r076": -0.04356917577534449,
+      "ttr": -0.8249464315449059,
+      "unc_rate": 0.1822714459939296,
+      "variant_rate": -0.8217433533172327
+    },
+    "young": [
+      "A",
+      "B",
+      "O",
+      "Q"
+    ]
+  },
+  "protocol": "docs/decipherment/round7d_dated_drift_protocol.md",
+  "round": "7D",
+  "sensitivity_C_old": {
+    "n_draws": 10000,
+    "null_T_95th": 23.049898201588196,
+    "null_T_mean": 10.77999333952261,
+    "null_sd": {
+      "colon_join": 0.033350055155767576,
+      "final076": 0.0799894849729621,
+      "inv_rate": 0.005327478451758704,
+      "jsd": 0.020885485849042054,
+      "lig_rate": 0.047947329688629435,
+      "mean_group_len": 0.06763069710302759,
+      "novel": 0.039533579212834534,
+      "r076": 0.06076733533230923,
+      "ttr": 0.057742100708207386,
+      "unc_rate": 0.09641161337579118,
+      "variant_rate": 0.13372549225469807
+    },
+    "old": [
+      "D",
+      "C"
+    ],
+    "omnibus_T": 3.6173795334413055,
+    "omnibus_p": 0.9157084291570843,
+    "p_feature": {
+      "colon_join": 0.36266373362663734,
+      "final076": 0.8068193180681932,
+      "inv_rate": 0.5164483551644835,
+      "jsd": 0.9652034796520348,
+      "lig_rate": 0.9087091290870913,
+      "mean_group_len": 0.8254174582541746,
+      "novel": 0.6976302369763023,
+      "r076": 0.8104189581041896,
+      "ttr": 0.45555444455554445,
+      "unc_rate": 0.6132386761323868,
+      "variant_rate": 0.27977202279772023
+    },
+    "p_feature_holm": {
+      "colon_join": 1.0,
+      "final076": 1.0,
+      "inv_rate": 1.0,
+      "jsd": 1.0,
+      "lig_rate": 1.0,
+      "mean_group_len": 1.0,
+      "novel": 1.0,
+      "r076": 1.0,
+      "ttr": 1.0,
+      "variant_rate": 1.0
+    },
+    "raw_diff": {
+      "colon_join": -0.031394328464283,
+      "final076": -0.004282617585146234,
+      "inv_rate": 0.0036568142108328473,
+      "jsd": 0.0009026166589665707,
+      "lig_rate": 0.005177060307988701,
+      "mean_group_len": 0.015166696365439325,
+      "novel": -0.022072056387999778,
+      "r076": -0.003406765676567657,
+      "ttr": -0.04487806574775122,
+      "unc_rate": -0.04401227916909339,
+      "variant_rate": -0.15096588041157064
+    },
+    "standardised": {
+      "colon_join": -0.941357617480691,
+      "final076": -0.05353975696422895,
+      "inv_rate": 0.6864061945901746,
+      "jsd": 0.04321741258453754,
+      "lig_rate": 0.10797390264710457,
+      "mean_group_len": 0.2242575785125297,
+      "novel": -0.5583116132534266,
+      "r076": -0.05606244963577204,
+      "ttr": -0.777215674478783,
+      "unc_rate": -0.4565039171945318,
+      "variant_rate": -1.1289237217690398
+    },
+    "young": [
+      "A",
+      "B",
+      "O",
+      "Q"
+    ]
+  },
+  "sensitivity_C_young": {
+    "n_draws": 10000,
+    "null_T_95th": 30.571575778371024,
+    "null_T_mean": 10.217266145127729,
+    "null_sd": {
+      "colon_join": 0.04174788724517746,
+      "final076": 0.10228395864117636,
+      "inv_rate": 0.006735347456561314,
+      "jsd": 0.023762673030680827,
+      "lig_rate": 0.061176320734188314,
+      "mean_group_len": 0.08598282200337636,
+      "novel": 0.04473008203848486,
+      "r076": 0.07769087880536799,
+      "ttr": 0.07404767287832906,
+      "unc_rate": 0.12258849768079558,
+      "variant_rate": 0.1726332695841241
+    },
+    "old": [
+      "D"
+    ],
+    "omnibus_T": 1.6658969961175703,
+    "omnibus_p": 0.984001599840016,
+    "p_feature": {
+      "colon_join": 0.8789121087891211,
+      "final076": 0.8677132286771323,
+      "inv_rate": 0.9646035396460354,
+      "jsd": 0.9776022397760225,
+      "lig_rate": 0.8874112588741125,
+      "mean_group_len": 0.7174282571742826,
+      "novel": 0.5452454754524547,
+      "r076": 0.8695130486951305,
+      "ttr": 0.5326467353264673,
+      "unc_rate": 0.679032096790321,
+      "variant_rate": 0.5626437356264373
+    },
+    "p_feature_holm": {
+      "colon_join": 1.0,
+      "final076": 1.0,
+      "inv_rate": 1.0,
+      "jsd": 1.0,
+      "lig_rate": 1.0,
+      "mean_group_len": 1.0,
+      "novel": 1.0,
+      "r076": 1.0,
+      "ttr": 1.0,
+      "variant_rate": 1.0
+    },
+    "raw_diff": {
+      "colon_join": 0.006863635335613974,
+      "final076": -0.0034260940681169875,
+      "inv_rate": 0.00032552902349058336,
+      "jsd": -0.0004329358018198559,
+      "lig_rate": 0.007637253847560588,
+      "mean_group_len": 0.02819157210383727,
+      "novel": -0.03217412601365396,
+      "r076": -0.0027254125412541257,
+      "ttr": -0.056292396298453395,
+      "unc_rate": 0.044763929334109887,
+      "variant_rate": -0.11127054940788203
+    },
+    "standardised": {
+      "colon_join": 0.16440677094160813,
+      "final076": -0.03349590799605353,
+      "inv_rate": 0.04833143732970533,
+      "jsd": -0.01821915410193446,
+      "lig_rate": 0.12484003215467186,
+      "mean_group_len": 0.3278744689576512,
+      "novel": -0.7192950369724784,
+      "r076": -0.035080212544407664,
+      "ttr": -0.7602183041045716,
+      "unc_rate": 0.3651560316096646,
+      "variant_rate": -0.6445486995405596
+    },
+    "young": [
+      "A",
+      "B",
+      "O",
+      "Q",
+      "C"
+    ]
+  },
+  "settings": {
+    "n_draws": 10000,
+    "n_samples": 30,
+    "pool_tablets": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H",
+      "I",
+      "K",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ],
+    "sample_signs": 100,
+    "seed": 20261213
+  },
+  "verdict": "no detectable drift (n(old) = 1; not evidence of absence)"
+}

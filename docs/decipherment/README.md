@@ -77,6 +77,8 @@ The notes in this directory are the prose record, one file per track. Machine-re
 | Petroglyphs | [round4_trackC_petroglyphs.md](round4_trackC_petroglyphs.md) | `decipherment/round4_trackc.py` | `tests/test_round4_trackc_petroglyphs.py` |
 | Chant formulas | [round4_trackB_formula_match.md](round4_trackB_formula_match.md) | `decipherment/round4_trackb.py` | `tests/test_round4_trackb_formula_match.py` |
 | Dates and the copying tree | [round4_trackD_dating_stemma.md](round4_trackD_dating_stemma.md) | `decipherment/round4_trackd.py` | `tests/test_round4_trackd_dating_stemma.py` |
+| Dated-tablet drift (long shot, n = 1 old) | [round7d_dated_drift.md](round7d_dated_drift.md) | `decipherment/round7d_dated_drift.py` | `tests/test_round7d_dated_drift.py` |
+| Second-calendar search | [round7e_second_calendar.md](round7e_second_calendar.md) | `decipherment/round7e_second_calendar.py` | `tests/test_round7e_second_calendar.py` |
 | Pictograph package | [round4a_pictograph_rebus.md](round4a_pictograph_rebus.md) | `decipherment/round4_tracka.py` | `tests/test_round4_tracka_pictograph_rebus.py` |
 | Held-out retest | [round5a_heldout_pictograph.md](round5a_heldout_pictograph.md) | `decipherment/round5_tracka.py` | `tests/test_round5_tracka_heldout_pictograph.py` |
 | CEIPP drawing recheck | [round5b_ceipp_recheck.md](round5b_ceipp_recheck.md) | `decipherment/round5b_ceipp.py` | `tests/test_round5b_ceipp_recheck.py` |
