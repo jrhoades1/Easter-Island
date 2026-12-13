@@ -751,7 +751,7 @@ def render(result: dict[str, Any]) -> str:
         "Nothing here is a reading. The earlier multiple-testing adjustment (Holm 0.7186 inside the Round 5 family) answers a different "
         "question and is not replaced.",
         "",
-        f"Protocol (frozen in a local commit before the run, `{(result['protocol_commit'] or '')[:12]}`): "
+        f"Protocol (frozen in a local commit before the run, `{(result['protocol_commit'] or '')[:12]}`, a hash from before the branch was rebased onto the merged base; the file content is identical): "
         "[round7b_copy_null_protocol.md](round7b_copy_null_protocol.md). Code: `decipherment/round7b_copy_null.py`. "
         "Numbers: `data/decipherment/round7b_copy_null.json`. Provider calls: 0.",
         "",

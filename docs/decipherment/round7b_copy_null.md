@@ -4,7 +4,7 @@
 
 What the verdict does and does not say: it removes the weak spot in Round 4A (the old null only asked whether class labels are random). It does not say the bird signs are one semantic class. The excess is a property of the **400↔600 pair**: those two series are swapped far more often than any generic copy process predicts, which is what you would see if they are near-allographs (a scribe or transcriber treating them as one sign), or a real class. This test cannot separate those two. Nothing here is a reading. The earlier multiple-testing adjustment (Holm 0.7186 inside the Round 5 family) answers a different question and is not replaced.
 
-Protocol (frozen in a local commit before the run, `d67655af81ab`): [round7b_copy_null_protocol.md](round7b_copy_null_protocol.md). Code: `decipherment/round7b_copy_null.py`. Numbers: `data/decipherment/round7b_copy_null.json`. Provider calls: 0.
+Protocol (frozen in a local commit before the run, `d67655af81ab`, a hash from before the branch was rebased onto the merged base; the file content is identical): [round7b_copy_null_protocol.md](round7b_copy_null_protocol.md). Code: `decipherment/round7b_copy_null.py`. Numbers: `data/decipherment/round7b_copy_null.json`. Provider calls: 0.
 
 ## What was observed (same count as Round 4A)
 
