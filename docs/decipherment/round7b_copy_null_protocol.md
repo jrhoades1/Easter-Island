@@ -74,4 +74,17 @@ Master 7020. Calibration 7021, validation 7022, K1 7023, K2 7024, K3 7025, requi
 
 ## Deviations
 
-(none yet)
+### Deviations from the frozen text, recorded before the main run finished being read
+
+1. **Bisection brackets.** The protocol did not state them. The first development run (seed 999, 10 replicates) showed that mismatch and gap counts rise with ε and q only up to about ε 0.2 and q 0.3 and then fall (copies stop aligning), so the search is bounded at ε ≤ 0.2 and q ≤ 0.3. No frozen rule or seed changed.
+2. **Passage ends.** Three stored passages end at the last index plus one; the slice is clamped to the text length, which is what the Round 4A slice `[start:end+1]` already does.
+3. **Sensitivity scoping.** "q doubled (without recalibration)" was read as applying to the q variant only; the ρ and τ variants were recalibrated (ε and q) to the same targets.
+
+## Addendum A — post-hoc robustness (written after the frozen run, before this stage ran)
+
+The frozen run gave the verdict `beyond copy noise` (see the results doc). Its required-preference table also showed that the uniform-ε copy process cannot reach T = 18 even when the 4↔6 preference b is 32 (mean T 1.8). The reason is visible in the model: every locus gets the same copy-variation probability ε, so even a model in which every variation of a bird sign becomes the other bird series reaches only the number of bird tokens times ε. Real tablets do not vary uniformly; some sign families are variable hot spots. A null that ignores this could be unfairly weak. This addendum was therefore added **after seeing that result**; it is post-hoc, it is labelled so in the results, and it cannot change the frozen verdict. It can only say how fragile that verdict is.
+
+- **Heterogeneous variation (model "H").** The copy-substitution probability for a locus is ε·r_h, where h is the hundred of the locus ancestor. r_h is estimated from the observed realignment without the {4,6} cell: C_h = two-sided columns with a sign in hundred h; X_h = non-{4,6} mismatch columns with a sign in h; r̄ = (total non-{4,6} mismatch columns)/(total two-sided columns); r_h = ((X_h + 20·r̄)/(C_h + 20))/r̄. (A shrinkage of 20 pseudo-columns toward the mean.) ε is recalibrated to the same targets. So hundred 4 and hundred 6 vary at the rate the rest of their behaviour shows, not at the rate of their mutual swaps.
+- **Models K1H, K2H, K3H**: K1, K2, K3 with the H rates. N = 4,000 each. Seed 7028 (replicate i uses `random.Random(f"7028-{i}")`). The frozen verdict rule is applied to them too and reported as post-hoc.
+- **Saturation.** K3 and K3H with b ∈ {64, 128, 256, 512, 10000} (10000 means: a bird-sign substitution goes to the other bird series whenever a 4xx or 6xx sign varies); 600 replicates each, seed 7028. Reports how large T can get at all.
+- **Hot-spot bound.** For K3H with b = 10000, the number of loci whose ancestor is a 4xx or 6xx sign and the mean number of members in them, so that the reader can see the arithmetic ceiling of T.
