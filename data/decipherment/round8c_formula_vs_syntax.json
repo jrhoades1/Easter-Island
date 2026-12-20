@@ -1,0 +1,1180 @@
+{
+  "round": "8C",
+  "title": "Where the non-copy local structure lives: formulas vs syntax-like spread",
+  "protocol": "docs/decipherment/round8c_formula_vs_syntax_protocol.md",
+  "readings_assigned": false,
+  "null_draws": 200,
+  "rongorongo": {
+    "input": "data/decipherment/transcriptions/barthel_ceipp.csv",
+    "tokens": 15024,
+    "decomposition": {
+      "scheme": "lofo",
+      "markers": [
+        "076",
+        "200",
+        "999"
+      ],
+      "all": {
+        "n": 14541,
+        "top1_full": 0.1177,
+        "top1_unigram": 0.0349,
+        "accuracy_lift": 0.0828,
+        "excess_hits": 1204,
+        "share_of_excess_hits": 1.0,
+        "bits_lift_per_target": 0.2335,
+        "bits_lift_total": 3394.81,
+        "share_of_bits_lift": 1.0
+      },
+      "marker_involved": {
+        "n": 2770,
+        "top1_full": 0.1011,
+        "top1_unigram": 0.0242,
+        "accuracy_lift": 0.0769,
+        "excess_hits": 213,
+        "share_of_excess_hits": 0.1769,
+        "bits_lift_per_target": 0.1532,
+        "bits_lift_total": 424.3,
+        "share_of_bits_lift": 0.125
+      },
+      "not_marker_involved": {
+        "n": 11771,
+        "top1_full": 0.1216,
+        "top1_unigram": 0.0374,
+        "accuracy_lift": 0.0842,
+        "excess_hits": 991,
+        "share_of_excess_hits": 0.8231,
+        "bits_lift_per_target": 0.2524,
+        "bits_lift_total": 2970.52,
+        "share_of_bits_lift": 0.875
+      },
+      "ligature_internal": {
+        "n": 7128,
+        "top1_full": 0.163,
+        "top1_unigram": 0.0419,
+        "accuracy_lift": 0.1211,
+        "excess_hits": 863,
+        "share_of_excess_hits": 0.7168,
+        "bits_lift_per_target": 0.5695,
+        "bits_lift_total": 4059.74,
+        "share_of_bits_lift": 1.1959
+      },
+      "cross_group_only": {
+        "n": 7413,
+        "top1_full": 0.0741,
+        "top1_unigram": 0.0281,
+        "accuracy_lift": 0.046,
+        "excess_hits": 341,
+        "share_of_excess_hits": 0.2832,
+        "bits_lift_per_target": -0.0897,
+        "bits_lift_total": -664.93,
+        "share_of_bits_lift": -0.1959
+      },
+      "top_k_pairs": {
+        "10": {
+          "n": 1058,
+          "top1_full": 0.6371,
+          "top1_unigram": 0.1333,
+          "accuracy_lift": 0.5038,
+          "excess_hits": 533,
+          "share_of_excess_hits": 0.4427,
+          "bits_lift_per_target": 2.8289,
+          "bits_lift_total": 2993.01,
+          "share_of_bits_lift": 0.8816,
+          "outside": {
+            "n": 13483,
+            "top1_full": 0.0769,
+            "top1_unigram": 0.0271,
+            "accuracy_lift": 0.0498,
+            "excess_hits": 671,
+            "share_of_excess_hits": 0.5573,
+            "bits_lift_per_target": 0.0298,
+            "bits_lift_total": 401.8,
+            "share_of_bits_lift": 0.1184
+          }
+        },
+        "25": {
+          "n": 1840,
+          "top1_full": 0.4804,
+          "top1_unigram": 0.119,
+          "accuracy_lift": 0.3614,
+          "excess_hits": 665,
+          "share_of_excess_hits": 0.5523,
+          "bits_lift_per_target": 2.1677,
+          "bits_lift_total": 3988.53,
+          "share_of_bits_lift": 1.1749,
+          "outside": {
+            "n": 12701,
+            "top1_full": 0.0651,
+            "top1_unigram": 0.0227,
+            "accuracy_lift": 0.0424,
+            "excess_hits": 539,
+            "share_of_excess_hits": 0.4477,
+            "bits_lift_per_target": -0.0467,
+            "bits_lift_total": -593.71,
+            "share_of_bits_lift": -0.1749
+          }
+        },
+        "50": {
+          "n": 2669,
+          "top1_full": 0.3904,
+          "top1_unigram": 0.1188,
+          "accuracy_lift": 0.2716,
+          "excess_hits": 725,
+          "share_of_excess_hits": 0.6022,
+          "bits_lift_per_target": 1.7398,
+          "bits_lift_total": 4643.57,
+          "share_of_bits_lift": 1.3678,
+          "outside": {
+            "n": 11872,
+            "top1_full": 0.0564,
+            "top1_unigram": 0.016,
+            "accuracy_lift": 0.0403,
+            "excess_hits": 479,
+            "share_of_excess_hits": 0.3978,
+            "bits_lift_per_target": -0.1052,
+            "bits_lift_total": -1248.76,
+            "share_of_bits_lift": -0.3678
+          }
+        },
+        "100": {
+          "n": 3674,
+          "top1_full": 0.3277,
+          "top1_unigram": 0.104,
+          "accuracy_lift": 0.2237,
+          "excess_hits": 822,
+          "share_of_excess_hits": 0.6827,
+          "bits_lift_per_target": 1.4189,
+          "bits_lift_total": 5213.09,
+          "share_of_bits_lift": 1.5356,
+          "outside": {
+            "n": 10867,
+            "top1_full": 0.0467,
+            "top1_unigram": 0.0115,
+            "accuracy_lift": 0.0352,
+            "excess_hits": 382,
+            "share_of_excess_hits": 0.3173,
+            "bits_lift_per_target": -0.1673,
+            "bits_lift_total": -1818.28,
+            "share_of_bits_lift": -0.5356
+          }
+        }
+      },
+      "top_k_trigrams": {
+        "10": {
+          "n": 158,
+          "top1_full": 0.538,
+          "top1_unigram": 0.3481,
+          "accuracy_lift": 0.1899,
+          "excess_hits": 30,
+          "share_of_excess_hits": 0.0249,
+          "bits_lift_per_target": 2.2819,
+          "bits_lift_total": 360.54,
+          "share_of_bits_lift": 0.1062
+        },
+        "25": {
+          "n": 281,
+          "top1_full": 0.4555,
+          "top1_unigram": 0.1957,
+          "accuracy_lift": 0.2598,
+          "excess_hits": 73,
+          "share_of_excess_hits": 0.0606,
+          "bits_lift_per_target": 2.1424,
+          "bits_lift_total": 602.02,
+          "share_of_bits_lift": 0.1773
+        },
+        "50": {
+          "n": 439,
+          "top1_full": 0.4374,
+          "top1_unigram": 0.1731,
+          "accuracy_lift": 0.2642,
+          "excess_hits": 116,
+          "share_of_excess_hits": 0.0963,
+          "bits_lift_per_target": 1.984,
+          "bits_lift_total": 870.99,
+          "share_of_bits_lift": 0.2566
+        },
+        "100": {
+          "n": 702,
+          "top1_full": 0.4031,
+          "top1_unigram": 0.1125,
+          "accuracy_lift": 0.2906,
+          "excess_hits": 204,
+          "share_of_excess_hits": 0.1694,
+          "bits_lift_per_target": 1.7655,
+          "bits_lift_total": 1239.38,
+          "share_of_bits_lift": 0.3651
+        }
+      },
+      "residual": {
+        "n": 6438,
+        "top1_full": 0.0836,
+        "top1_unigram": 0.0297,
+        "accuracy_lift": 0.0539,
+        "excess_hits": 347,
+        "share_of_excess_hits": 0.2882,
+        "bits_lift_per_target": -0.0259,
+        "bits_lift_total": -166.9,
+        "share_of_bits_lift": -0.0492
+      },
+      "residual_without_top50_pairs": {
+        "n": 5821,
+        "top1_full": 0.0526,
+        "top1_unigram": 0.0198,
+        "accuracy_lift": 0.0328,
+        "excess_hits": 191,
+        "share_of_excess_hits": 0.1586,
+        "bits_lift_per_target": -0.1909,
+        "bits_lift_total": -1111.37,
+        "share_of_bits_lift": -0.3274
+      },
+      "overlap": {
+        "marker_ligature": {
+          "n": 1795,
+          "top1_full": 0.1499,
+          "top1_unigram": 0.0279,
+          "accuracy_lift": 0.122,
+          "excess_hits": 219,
+          "share_of_excess_hits": 0.1819,
+          "bits_lift_per_target": 0.5138,
+          "bits_lift_total": 922.32,
+          "share_of_bits_lift": 0.2717
+        },
+        "marker_cross_group": {
+          "n": 975,
+          "top1_full": 0.0113,
+          "top1_unigram": 0.0174,
+          "accuracy_lift": -0.0062,
+          "excess_hits": -6,
+          "share_of_excess_hits": -0.005,
+          "bits_lift_per_target": -0.5108,
+          "bits_lift_total": -498.03,
+          "share_of_bits_lift": -0.1467
+        },
+        "no_marker_ligature": {
+          "n": 5333,
+          "top1_full": 0.1674,
+          "top1_unigram": 0.0467,
+          "accuracy_lift": 0.1208,
+          "excess_hits": 644,
+          "share_of_excess_hits": 0.5349,
+          "bits_lift_per_target": 0.5883,
+          "bits_lift_total": 3137.42,
+          "share_of_bits_lift": 0.9242
+        },
+        "no_marker_cross_group": {
+          "n": 6438,
+          "top1_full": 0.0836,
+          "top1_unigram": 0.0297,
+          "accuracy_lift": 0.0539,
+          "excess_hits": 347,
+          "share_of_excess_hits": 0.2882,
+          "bits_lift_per_target": -0.0259,
+          "bits_lift_total": -166.9,
+          "share_of_bits_lift": -0.0492
+        }
+      },
+      "distinct_pairs": 7423,
+      "top10_pairs": [
+        [
+          [
+            "380",
+            "001"
+          ],
+          107
+        ],
+        [
+          [
+            "004",
+            "064"
+          ],
+          81
+        ],
+        [
+          [
+            "090",
+            "076"
+          ],
+          72
+        ],
+        [
+          [
+            "",
+            ""
+          ],
+          63
+        ],
+        [
+          [
+            "001",
+            "003"
+          ],
+          62
+        ],
+        [
+          [
+            "000",
+            "000"
+          ],
+          61
+        ],
+        [
+          [
+            "430",
+            "076"
+          ],
+          46
+        ],
+        [
+          [
+            "073",
+            "006"
+          ],
+          44
+        ],
+        [
+          [
+            "076",
+            "071"
+          ],
+          43
+        ],
+        [
+          [
+            "001",
+            "006"
+          ],
+          39
+        ]
+      ]
+    },
+    "null": {
+      "draws": 200,
+      "seeds": [
+        8000,
+        8199
+      ],
+      "total_excess_hits": {
+        "observed": 1204,
+        "null_mean": 40.225,
+        "null_max": 87,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_accuracy_lift": {
+        "observed": 0.0539,
+        "null_mean": 0.0065,
+        "null_max": 0.0142,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_bits_lift": {
+        "observed": -0.0259,
+        "null_mean": -0.0196,
+        "null_max": -0.0038,
+        "null_ge_observed": 170,
+        "p": 0.85075
+      },
+      "residual_no_top50_accuracy_lift": {
+        "observed": 0.0328,
+        "null_mean": 0.0025,
+        "null_max": 0.0071,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_no_top50_bits_lift": {
+        "observed": -0.1909,
+        "null_mean": -0.0378,
+        "null_max": -0.022,
+        "null_ge_observed": 200,
+        "p": 1.0
+      }
+    }
+  },
+  "rapanui_words": {
+    "tokens": 14497,
+    "units": 71,
+    "decomposition": {
+      "scheme": "loto",
+      "markers": [
+        "ki",
+        "kua",
+        "te"
+      ],
+      "all": {
+        "n": 14497,
+        "top1_full": 0.3329,
+        "top1_unigram": 0.1577,
+        "accuracy_lift": 0.1752,
+        "excess_hits": 2540,
+        "share_of_excess_hits": 1.0,
+        "bits_lift_per_target": 1.308,
+        "bits_lift_total": 18961.39,
+        "share_of_bits_lift": 1.0
+      },
+      "marker_involved": {
+        "n": 8995,
+        "top1_full": 0.4441,
+        "top1_unigram": 0.2541,
+        "accuracy_lift": 0.19,
+        "excess_hits": 1709,
+        "share_of_excess_hits": 0.6728,
+        "bits_lift_per_target": 1.652,
+        "bits_lift_total": 14859.68,
+        "share_of_bits_lift": 0.7837
+      },
+      "not_marker_involved": {
+        "n": 5502,
+        "top1_full": 0.151,
+        "top1_unigram": 0.0,
+        "accuracy_lift": 0.151,
+        "excess_hits": 831,
+        "share_of_excess_hits": 0.3272,
+        "bits_lift_per_target": 0.7455,
+        "bits_lift_total": 4101.72,
+        "share_of_bits_lift": 0.2163
+      },
+      "ligature_internal": {
+        "n": 0
+      },
+      "cross_group_only": {
+        "n": 14497,
+        "top1_full": 0.3329,
+        "top1_unigram": 0.1577,
+        "accuracy_lift": 0.1752,
+        "excess_hits": 2540,
+        "share_of_excess_hits": 1.0,
+        "bits_lift_per_target": 1.308,
+        "bits_lift_total": 18961.39,
+        "share_of_bits_lift": 1.0
+      },
+      "top_k_pairs": {
+        "10": {
+          "n": 3900,
+          "top1_full": 0.6605,
+          "top1_unigram": 0.4036,
+          "accuracy_lift": 0.2569,
+          "excess_hits": 1002,
+          "share_of_excess_hits": 0.3945,
+          "bits_lift_per_target": 2.0931,
+          "bits_lift_total": 8162.93,
+          "share_of_bits_lift": 0.4305,
+          "outside": {
+            "n": 10597,
+            "top1_full": 0.2123,
+            "top1_unigram": 0.0672,
+            "accuracy_lift": 0.1451,
+            "excess_hits": 1538,
+            "share_of_excess_hits": 0.6055,
+            "bits_lift_per_target": 1.019,
+            "bits_lift_total": 10798.46,
+            "share_of_bits_lift": 0.5695
+          }
+        },
+        "25": {
+          "n": 5268,
+          "top1_full": 0.6052,
+          "top1_unigram": 0.3269,
+          "accuracy_lift": 0.2783,
+          "excess_hits": 1466,
+          "share_of_excess_hits": 0.5772,
+          "bits_lift_per_target": 2.1786,
+          "bits_lift_total": 11477.05,
+          "share_of_bits_lift": 0.6053,
+          "outside": {
+            "n": 9229,
+            "top1_full": 0.1775,
+            "top1_unigram": 0.0611,
+            "accuracy_lift": 0.1164,
+            "excess_hits": 1074,
+            "share_of_excess_hits": 0.4228,
+            "bits_lift_per_target": 0.811,
+            "bits_lift_total": 7484.34,
+            "share_of_bits_lift": 0.3947
+          }
+        },
+        "50": {
+          "n": 6769,
+          "top1_full": 0.5398,
+          "top1_unigram": 0.2835,
+          "accuracy_lift": 0.2563,
+          "excess_hits": 1735,
+          "share_of_excess_hits": 0.6831,
+          "bits_lift_per_target": 2.0395,
+          "bits_lift_total": 13805.52,
+          "share_of_bits_lift": 0.7281,
+          "outside": {
+            "n": 7728,
+            "top1_full": 0.1517,
+            "top1_unigram": 0.0475,
+            "accuracy_lift": 0.1042,
+            "excess_hits": 805,
+            "share_of_excess_hits": 0.3169,
+            "bits_lift_per_target": 0.6672,
+            "bits_lift_total": 5155.87,
+            "share_of_bits_lift": 0.2719
+          }
+        },
+        "100": {
+          "n": 8126,
+          "top1_full": 0.5005,
+          "top1_unigram": 0.2539,
+          "accuracy_lift": 0.2466,
+          "excess_hits": 2004,
+          "share_of_excess_hits": 0.789,
+          "bits_lift_per_target": 2.0116,
+          "bits_lift_total": 16346.0,
+          "share_of_bits_lift": 0.8621,
+          "outside": {
+            "n": 6371,
+            "top1_full": 0.1191,
+            "top1_unigram": 0.035,
+            "accuracy_lift": 0.0841,
+            "excess_hits": 536,
+            "share_of_excess_hits": 0.211,
+            "bits_lift_per_target": 0.4105,
+            "bits_lift_total": 2615.39,
+            "share_of_bits_lift": 0.1379
+          }
+        }
+      },
+      "top_k_trigrams": {
+        "10": {
+          "n": 500,
+          "top1_full": 0.784,
+          "top1_unigram": 0.58,
+          "accuracy_lift": 0.204,
+          "excess_hits": 102,
+          "share_of_excess_hits": 0.0402,
+          "bits_lift_per_target": 2.229,
+          "bits_lift_total": 1114.49,
+          "share_of_bits_lift": 0.0588
+        },
+        "25": {
+          "n": 882,
+          "top1_full": 0.8243,
+          "top1_unigram": 0.5023,
+          "accuracy_lift": 0.322,
+          "excess_hits": 284,
+          "share_of_excess_hits": 0.1118,
+          "bits_lift_per_target": 2.2999,
+          "bits_lift_total": 2028.53,
+          "share_of_bits_lift": 0.107
+        },
+        "50": {
+          "n": 1310,
+          "top1_full": 0.758,
+          "top1_unigram": 0.4137,
+          "accuracy_lift": 0.3443,
+          "excess_hits": 451,
+          "share_of_excess_hits": 0.1776,
+          "bits_lift_per_target": 2.0304,
+          "bits_lift_total": 2659.88,
+          "share_of_bits_lift": 0.1403
+        },
+        "100": {
+          "n": 1913,
+          "top1_full": 0.6911,
+          "top1_unigram": 0.3811,
+          "accuracy_lift": 0.31,
+          "excess_hits": 593,
+          "share_of_excess_hits": 0.2335,
+          "bits_lift_per_target": 2.2519,
+          "bits_lift_total": 4307.87,
+          "share_of_bits_lift": 0.2272
+        }
+      },
+      "residual": {
+        "n": 5502,
+        "top1_full": 0.151,
+        "top1_unigram": 0.0,
+        "accuracy_lift": 0.151,
+        "excess_hits": 831,
+        "share_of_excess_hits": 0.3272,
+        "bits_lift_per_target": 0.7455,
+        "bits_lift_total": 4101.72,
+        "share_of_bits_lift": 0.2163
+      },
+      "residual_without_top50_pairs": {
+        "n": 4598,
+        "top1_full": 0.1096,
+        "top1_unigram": 0.0,
+        "accuracy_lift": 0.1096,
+        "excess_hits": 504,
+        "share_of_excess_hits": 0.1984,
+        "bits_lift_per_target": 0.385,
+        "bits_lift_total": 1770.28,
+        "share_of_bits_lift": 0.0934
+      },
+      "overlap": {
+        "marker_ligature": {
+          "n": 0
+        },
+        "marker_cross_group": {
+          "n": 8995,
+          "top1_full": 0.4441,
+          "top1_unigram": 0.2541,
+          "accuracy_lift": 0.19,
+          "excess_hits": 1709,
+          "share_of_excess_hits": 0.6728,
+          "bits_lift_per_target": 1.652,
+          "bits_lift_total": 14859.68,
+          "share_of_bits_lift": 0.7837
+        },
+        "no_marker_ligature": {
+          "n": 0
+        },
+        "no_marker_cross_group": {
+          "n": 5502,
+          "top1_full": 0.151,
+          "top1_unigram": 0.0,
+          "accuracy_lift": 0.151,
+          "excess_hits": 831,
+          "share_of_excess_hits": 0.3272,
+          "bits_lift_per_target": 0.7455,
+          "bits_lift_total": 4101.72,
+          "share_of_bits_lift": 0.2163
+        }
+      },
+      "distinct_pairs": 5006,
+      "top10_pairs": [
+        [
+          [
+            "ki",
+            "te"
+          ],
+          471
+        ],
+        [
+          [
+            "ko",
+            "te"
+          ],
+          319
+        ],
+        [
+          [
+            "i",
+            "te"
+          ],
+          286
+        ],
+        [
+          [
+            "te",
+            "henua"
+          ],
+          230
+        ],
+        [
+          [
+            "te",
+            "tagata"
+          ],
+          198
+        ],
+        [
+          [
+            "ma",
+            "te"
+          ],
+          180
+        ],
+        [
+          [
+            "te",
+            "manu"
+          ],
+          156
+        ],
+        [
+          [
+            "o",
+            "te"
+          ],
+          138
+        ],
+        [
+          [
+            "mai",
+            "tae"
+          ],
+          91
+        ],
+        [
+          [
+            "ki",
+            "to"
+          ],
+          83
+        ]
+      ],
+      "marker_analogues": {
+        "function_words_te_he_ki": {
+          "markers": [
+            "he",
+            "ki",
+            "te"
+          ],
+          "marker_involved": {
+            "n": 7599,
+            "top1_full": 0.4457,
+            "top1_unigram": 0.3008,
+            "accuracy_lift": 0.1449,
+            "excess_hits": 1101,
+            "share_of_excess_hits": 0.4335,
+            "bits_lift_per_target": 1.5895,
+            "bits_lift_total": 12078.87,
+            "share_of_bits_lift": 0.637
+          },
+          "residual": {
+            "n": 6898,
+            "top1_full": 0.2086,
+            "top1_unigram": 0.0,
+            "accuracy_lift": 0.2086,
+            "excess_hits": 1439,
+            "share_of_excess_hits": 0.5665,
+            "bits_lift_per_target": 0.9978,
+            "bits_lift_total": 6882.52,
+            "share_of_bits_lift": 0.363
+          }
+        }
+      }
+    },
+    "null": {
+      "draws": 200,
+      "seeds": [
+        8000,
+        8199
+      ],
+      "total_excess_hits": {
+        "observed": 2540,
+        "null_mean": 0.0,
+        "null_max": 0,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_accuracy_lift": {
+        "observed": 0.151,
+        "null_mean": 0.0,
+        "null_max": 0.0,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_bits_lift": {
+        "observed": 0.7455,
+        "null_mean": -0.0949,
+        "null_max": -0.0804,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_no_top50_accuracy_lift": {
+        "observed": 0.1096,
+        "null_mean": 0.0,
+        "null_max": 0.0,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_no_top50_bits_lift": {
+        "observed": 0.385,
+        "null_mean": -0.0963,
+        "null_max": -0.0822,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      }
+    }
+  },
+  "rapanui_syllables": {
+    "tokens": 14444,
+    "units": 23,
+    "decomposition": {
+      "scheme": "loto",
+      "markers": [
+        "a",
+        "i",
+        "te"
+      ],
+      "all": {
+        "n": 14444,
+        "top1_full": 0.4863,
+        "top1_unigram": 0.1022,
+        "accuracy_lift": 0.3841,
+        "excess_hits": 5548,
+        "share_of_excess_hits": 1.0,
+        "bits_lift_per_target": 1.7115,
+        "bits_lift_total": 24721.4,
+        "share_of_bits_lift": 1.0
+      },
+      "marker_involved": {
+        "n": 9385,
+        "top1_full": 0.5227,
+        "top1_unigram": 0.1573,
+        "accuracy_lift": 0.3655,
+        "excess_hits": 3430,
+        "share_of_excess_hits": 0.6182,
+        "bits_lift_per_target": 1.7558,
+        "bits_lift_total": 16478.07,
+        "share_of_bits_lift": 0.6666
+      },
+      "not_marker_involved": {
+        "n": 5059,
+        "top1_full": 0.4187,
+        "top1_unigram": 0.0,
+        "accuracy_lift": 0.4187,
+        "excess_hits": 2118,
+        "share_of_excess_hits": 0.3818,
+        "bits_lift_per_target": 1.6294,
+        "bits_lift_total": 8243.33,
+        "share_of_bits_lift": 0.3334
+      },
+      "ligature_internal": {
+        "n": 11242,
+        "top1_full": 0.4929,
+        "top1_unigram": 0.1282,
+        "accuracy_lift": 0.3647,
+        "excess_hits": 4100,
+        "share_of_excess_hits": 0.739,
+        "bits_lift_per_target": 1.7516,
+        "bits_lift_total": 19691.51,
+        "share_of_bits_lift": 0.7965
+      },
+      "cross_group_only": {
+        "n": 3202,
+        "top1_full": 0.4631,
+        "top1_unigram": 0.0109,
+        "accuracy_lift": 0.4522,
+        "excess_hits": 1448,
+        "share_of_excess_hits": 0.261,
+        "bits_lift_per_target": 1.5709,
+        "bits_lift_total": 5029.89,
+        "share_of_bits_lift": 0.2035
+      },
+      "top_k_pairs": {
+        "10": {
+          "n": 3513,
+          "top1_full": 0.7449,
+          "top1_unigram": 0.1677,
+          "accuracy_lift": 0.5773,
+          "excess_hits": 2028,
+          "share_of_excess_hits": 0.3655,
+          "bits_lift_per_target": 2.4247,
+          "bits_lift_total": 8518.0,
+          "share_of_bits_lift": 0.3446,
+          "outside": {
+            "n": 10931,
+            "top1_full": 0.4032,
+            "top1_unigram": 0.0811,
+            "accuracy_lift": 0.322,
+            "excess_hits": 3520,
+            "share_of_excess_hits": 0.6345,
+            "bits_lift_per_target": 1.4823,
+            "bits_lift_total": 16203.4,
+            "share_of_bits_lift": 0.6554
+          }
+        },
+        "25": {
+          "n": 5878,
+          "top1_full": 0.7259,
+          "top1_unigram": 0.1662,
+          "accuracy_lift": 0.5597,
+          "excess_hits": 3290,
+          "share_of_excess_hits": 0.593,
+          "bits_lift_per_target": 2.4924,
+          "bits_lift_total": 14650.05,
+          "share_of_bits_lift": 0.5926,
+          "outside": {
+            "n": 8566,
+            "top1_full": 0.3219,
+            "top1_unigram": 0.0583,
+            "accuracy_lift": 0.2636,
+            "excess_hits": 2258,
+            "share_of_excess_hits": 0.407,
+            "bits_lift_per_target": 1.1757,
+            "bits_lift_total": 10071.34,
+            "share_of_bits_lift": 0.4074
+          }
+        },
+        "50": {
+          "n": 8073,
+          "top1_full": 0.659,
+          "top1_unigram": 0.147,
+          "accuracy_lift": 0.512,
+          "excess_hits": 4133,
+          "share_of_excess_hits": 0.745,
+          "bits_lift_per_target": 2.3946,
+          "bits_lift_total": 19331.26,
+          "share_of_bits_lift": 0.782,
+          "outside": {
+            "n": 6371,
+            "top1_full": 0.2675,
+            "top1_unigram": 0.0454,
+            "accuracy_lift": 0.2221,
+            "excess_hits": 1415,
+            "share_of_excess_hits": 0.255,
+            "bits_lift_per_target": 0.846,
+            "bits_lift_total": 5390.14,
+            "share_of_bits_lift": 0.218
+          }
+        },
+        "100": {
+          "n": 10384,
+          "top1_full": 0.5979,
+          "top1_unigram": 0.1358,
+          "accuracy_lift": 0.4622,
+          "excess_hits": 4799,
+          "share_of_excess_hits": 0.865,
+          "bits_lift_per_target": 2.249,
+          "bits_lift_total": 23353.1,
+          "share_of_bits_lift": 0.9447,
+          "outside": {
+            "n": 4060,
+            "top1_full": 0.2007,
+            "top1_unigram": 0.0163,
+            "accuracy_lift": 0.1845,
+            "excess_hits": 749,
+            "share_of_excess_hits": 0.135,
+            "bits_lift_per_target": 0.337,
+            "bits_lift_total": 1368.29,
+            "share_of_bits_lift": 0.0553
+          }
+        }
+      },
+      "top_k_trigrams": {
+        "10": {
+          "n": 976,
+          "top1_full": 0.999,
+          "top1_unigram": 0.0,
+          "accuracy_lift": 0.999,
+          "excess_hits": 975,
+          "share_of_excess_hits": 0.1757,
+          "bits_lift_per_target": 4.0486,
+          "bits_lift_total": 3951.4,
+          "share_of_bits_lift": 0.1598
+        },
+        "25": {
+          "n": 1642,
+          "top1_full": 0.866,
+          "top1_unigram": 0.0286,
+          "accuracy_lift": 0.8374,
+          "excess_hits": 1375,
+          "share_of_excess_hits": 0.2478,
+          "bits_lift_per_target": 3.0688,
+          "bits_lift_total": 5038.92,
+          "share_of_bits_lift": 0.2038
+        },
+        "50": {
+          "n": 2435,
+          "top1_full": 0.8813,
+          "top1_unigram": 0.0862,
+          "accuracy_lift": 0.7951,
+          "excess_hits": 1936,
+          "share_of_excess_hits": 0.349,
+          "bits_lift_per_target": 3.1364,
+          "bits_lift_total": 7637.24,
+          "share_of_bits_lift": 0.3089
+        },
+        "100": {
+          "n": 3462,
+          "top1_full": 0.829,
+          "top1_unigram": 0.1173,
+          "accuracy_lift": 0.7117,
+          "excess_hits": 2464,
+          "share_of_excess_hits": 0.4441,
+          "bits_lift_per_target": 3.0777,
+          "bits_lift_total": 10655.11,
+          "share_of_bits_lift": 0.431
+        }
+      },
+      "residual": {
+        "n": 553,
+        "top1_full": 0.1537,
+        "top1_unigram": 0.0,
+        "accuracy_lift": 0.1537,
+        "excess_hits": 85,
+        "share_of_excess_hits": 0.0153,
+        "bits_lift_per_target": 0.5886,
+        "bits_lift_total": 325.5,
+        "share_of_bits_lift": 0.0132
+      },
+      "residual_without_top50_pairs": {
+        "n": 462,
+        "top1_full": 0.132,
+        "top1_unigram": 0.0,
+        "accuracy_lift": 0.132,
+        "excess_hits": 61,
+        "share_of_excess_hits": 0.011,
+        "bits_lift_per_target": 0.3798,
+        "bits_lift_total": 175.47,
+        "share_of_bits_lift": 0.0071
+      },
+      "overlap": {
+        "marker_ligature": {
+          "n": 6736,
+          "top1_full": 0.5208,
+          "top1_unigram": 0.2139,
+          "accuracy_lift": 0.3069,
+          "excess_hits": 2067,
+          "share_of_excess_hits": 0.3726,
+          "bits_lift_per_target": 1.7479,
+          "bits_lift_total": 11773.67,
+          "share_of_bits_lift": 0.4763
+        },
+        "marker_cross_group": {
+          "n": 2649,
+          "top1_full": 0.5277,
+          "top1_unigram": 0.0132,
+          "accuracy_lift": 0.5145,
+          "excess_hits": 1363,
+          "share_of_excess_hits": 0.2457,
+          "bits_lift_per_target": 1.7759,
+          "bits_lift_total": 4704.39,
+          "share_of_bits_lift": 0.1903
+        },
+        "no_marker_ligature": {
+          "n": 4506,
+          "top1_full": 0.4512,
+          "top1_unigram": 0.0,
+          "accuracy_lift": 0.4512,
+          "excess_hits": 2033,
+          "share_of_excess_hits": 0.3664,
+          "bits_lift_per_target": 1.7572,
+          "bits_lift_total": 7917.84,
+          "share_of_bits_lift": 0.3203
+        },
+        "no_marker_cross_group": {
+          "n": 553,
+          "top1_full": 0.1537,
+          "top1_unigram": 0.0,
+          "accuracy_lift": 0.1537,
+          "excess_hits": 85,
+          "share_of_excess_hits": 0.0153,
+          "bits_lift_per_target": 0.5886,
+          "bits_lift_total": 325.5,
+          "share_of_bits_lift": 0.0132
+        }
+      },
+      "distinct_pairs": 1207,
+      "top10_pairs": [
+        [
+          [
+            "te",
+            "ma"
+          ],
+          272
+        ],
+        [
+          [
+            "ki",
+            "te"
+          ],
+          258
+        ],
+        [
+          [
+            "ku",
+            "a"
+          ],
+          242
+        ],
+        [
+          [
+            "ko",
+            "te"
+          ],
+          218
+        ],
+        [
+          [
+            "i",
+            "a"
+          ],
+          194
+        ],
+        [
+          [
+            "i",
+            "te"
+          ],
+          191
+        ],
+        [
+          [
+            "nga",
+            "ta"
+          ],
+          182
+        ],
+        [
+          [
+            "a",
+            "i"
+          ],
+          173
+        ],
+        [
+          [
+            "ta",
+            "nga"
+          ],
+          169
+        ],
+        [
+          [
+            "te",
+            "ta"
+          ],
+          164
+        ]
+      ]
+    },
+    "null": {
+      "draws": 200,
+      "seeds": [
+        8000,
+        8199
+      ],
+      "total_excess_hits": {
+        "observed": 5548,
+        "null_mean": -64.63,
+        "null_max": 14,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_accuracy_lift": {
+        "observed": 0.1537,
+        "null_mean": 0.0002,
+        "null_max": 0.0025,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_bits_lift": {
+        "observed": 0.5886,
+        "null_mean": -0.0276,
+        "null_max": 0.0022,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_no_top50_accuracy_lift": {
+        "observed": 0.132,
+        "null_mean": 0.0001,
+        "null_max": 0.0027,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      },
+      "residual_no_top50_bits_lift": {
+        "observed": 0.3798,
+        "null_mean": -0.0325,
+        "null_max": 0.0018,
+        "null_ge_observed": 0,
+        "p": 0.00498
+      }
+    }
+  },
+  "decision": {
+    "s50_rongorongo": 0.6022,
+    "s50_rapanui_words": 0.6831,
+    "s50_rapanui_syllables": 0.745,
+    "residual_p_accuracy": 0.00498,
+    "verdict_excess_hits": "spread diffusely like natural language",
+    "verdict_bits_check": "mostly formula-concentrated"
+  }
+}
