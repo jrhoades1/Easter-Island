@@ -5,7 +5,7 @@ from its neighbours about 11.8% of the time, against 3.5% for always guessing th
 This round asks where that extra predictability sits: in a few known markers and repeating
 templates, or spread across the vocabulary the way natural-language syntax is.
 The plan was fixed first in [round8c_formula_vs_syntax_protocol.md](round8c_formula_vs_syntax_protocol.md)
-(commit `9b3af2d`, before any decomposition was run). No reading, sound value or meaning is assigned.
+(commit `563dffd`, before any decomposition was run). No reading, sound value or meaning is assigned.
 
 **Short answer: mixed.** By top-1 accuracy the structure left after removing markers and
 ligatures is real and is spread about as widely as in Rapa Nui text. By bits (how much probability
